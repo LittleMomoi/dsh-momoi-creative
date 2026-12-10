@@ -24,13 +24,31 @@ Requires DSH `>=0.2.2-rc.1 <0.3.0`. DSH checks this range at install time and ev
 dsh plugin --profile <profile> allow-version dsh-momoi-creative@1.0.0 --dsh-version <current DSH version> --accept-risk
 ```
 
-Add it to a profile. The first two work today, no release needed:
+### Option 1: install the tgz package (no network needed)
+
+Download the `dsh-momoi-creative-1.0.0.tgz` shared with the repository. The tgz bundles every required source file: it can live anywhere and can be deleted after installing:
 
 ```sh
-dsh plugin --profile <profile> add ./momoi-creative                 # local checkout
-dsh plugin --profile <profile> add github:<owner>/<repo>            # GitHub repository
-dsh plugin --profile <profile> add dsh-momoi-creative              # after publishing to npm
+dsh plugin --profile <profile> add file:<absolute path to the tgz>
 ```
+
+- After `file:` write the absolute path with forward slashes, e.g. `file:C:/Users/you/Downloads/dsh-momoi-creative-1.0.0.tgz`.
+- Relative paths resolve against the directory the command runs from and are easy to get wrong — avoid them; quote the whole path if it contains spaces.
+- The version-range check still applies; use the allow command above if needed.
+
+### Option 2: install from GitHub
+
+```sh
+dsh plugin --profile <profile> add github:LittleMomoi/dsh-momoi-creative
+```
+
+If you see `Recv failure: Connection was reset` or a timeout, git on that machine most likely cannot reach github. With a proxy running, add your proxy environment before the install command (substitute your own proxy address, PowerShell example):
+
+```sh
+$env:HTTPS_PROXY = "http://<proxy host>:<port>"; $env:HTTP_PROXY = "http://<proxy host>:<port>"; dsh plugin --profile <profile> add github:LittleMomoi/dsh-momoi-creative
+```
+
+On Linux/macOS use the prefix form: `HTTPS_PROXY=http://<proxy host>:<port> HTTP_PROXY=http://<proxy host>:<port> dsh plugin ...`. The variables only affect the current terminal, not global configuration. If you would rather not use a proxy, use the tgz from Option 1 — it needs no network.
 
 Uninstall:
 
@@ -41,10 +59,10 @@ dsh plugin --profile <profile> remove dsh-momoi-creative
 ## Requirements
 
 - DSH: `>=0.2.2-rc.1 <0.3.0`, a hard requirement, see above.
-- pnpm: installation is delegated to pnpm by `dsh plugin`; `pnpm` must be on PATH. npm is not involved.
+- pnpm: installation is delegated to pnpm by `dsh plugin`; `pnpm` must be on PATH.
 - Node: follows DSH (which itself requires `>=24.9.0`); this package declares `engines.node >=20`.
 - Python: not needed.
-- Third-party npm dependencies: none — the plugin uses only Node built-in modules.
+- Third-party dependencies: none — the plugin uses only Node built-in modules.
 
 ## Usage
 

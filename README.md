@@ -24,13 +24,31 @@
 dsh plugin --profile <profile> allow-version dsh-momoi-creative@1.0.0 --dsh-version <当前 DSH 版本> --accept-risk
 ```
 
-装进指定 profile。前两种不用等发布，现在就能用：
+### 方式一：安装 tgz 包（无需网络）
+
+单独下载仓库分享的 `dsh-momoi-creative-1.0.0.tgz`。tgz 自包含所有必需源码，文件放哪里都行，装完可删：
 
 ```sh
-dsh plugin --profile <profile> add ./momoi-creative                 # 本地 checkout
-dsh plugin --profile <profile> add github:<owner>/<repo>            # GitHub 仓库
-dsh plugin --profile <profile> add dsh-momoi-creative              # 发布到 npm 之后
+dsh plugin --profile <profile> add file:<tgz 文件的绝对路径>
 ```
+
+- `file:` 后面写 tgz 的绝对路径，用正斜杠，例如 `file:C:/Users/you/Downloads/dsh-momoi-creative-1.0.0.tgz`。
+- 相对路径按执行命令时所在的目录解析，容易装错，不建议；路径含空格时整体加引号。
+- 版本范围校验照常执行，不满足就用上方的放行命令。
+
+### 方式二：从 GitHub 安装
+
+```sh
+dsh plugin --profile <profile> add github:LittleMomoi/dsh-momoi-creative
+```
+
+如果报 `Recv failure: Connection was reset` 或连接超时，多半是这台机器的 git 连不上 github。开着代理的话，需要在安装命令前添加你的代理环境（换成你自己的代理地址，PowerShell 示例）：
+
+```sh
+$env:HTTPS_PROXY = "http://<代理地址>:<端口>"; $env:HTTP_PROXY = "http://<代理地址>:<端口>"; dsh plugin --profile <profile> add github:LittleMomoi/dsh-momoi-creative
+```
+
+Linux/macOS 用前缀写法：`HTTPS_PROXY=http://<代理地址>:<端口> HTTP_PROXY=http://<代理地址>:<端口> dsh plugin ...`。环境变量只对当前终端生效，不改全局配置。不想挂代理，就用方式一的 tgz，它不需要网络。
 
 卸载：
 
@@ -41,10 +59,10 @@ dsh plugin --profile <profile> remove dsh-momoi-creative
 ## 运行环境
 
 - DSH：`>=0.2.2-rc.1 <0.3.0`，硬性要求，见上。
-- pnpm：安装由 `dsh plugin` 转给 pnpm 完成，`pnpm` 要在 PATH 里。npm 不参与安装。
+- pnpm：安装由 `dsh plugin` 转给 pnpm 完成，`pnpm` 要在 PATH 里。
 - Node：跟随 DSH（DSH 自己要求 `>=24.9.0`）；本包 `engines.node` 声明 `>=20`。
 - Python：不需要。
-- 第三方 npm 依赖：没有，插件只用 Node 内置模块。
+- 第三方依赖：没有，插件只用 Node 内置模块。
 
 ## 怎么用
 
