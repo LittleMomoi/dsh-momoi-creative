@@ -7,7 +7,8 @@
   "exports": {
     ".": "./lib/index.js",
     "./icon": "./icon.png",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
     "lib/",
@@ -15,6 +16,7 @@
     "agents/",
     "coverimage/",
     "icon.png",
+    "locale/",
     "cordis.patch.yml",
     "preset-momoi.patch.yml",
     "README.md",
