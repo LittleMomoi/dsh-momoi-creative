@@ -1,0 +1,45 @@
+{
+  "name": "dsh-momoi-creative",
+  "version": "1.0.0",
+  "description": "小桃创作：以《蔚蓝档案》游戏开发部编剧小桃（才羽桃井）身份写作的 DSH 插件包（preset + skill）",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./icon": "./icon.png",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "assets/",
+    "agents/",
+    "coverimage/",
+    "icon.png",
+    "cordis.patch.yml",
+    "preset-momoi.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.2-rc.1 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml",
+        "./preset-momoi.patch.yml"
+      ]
+    }
+  }
+}

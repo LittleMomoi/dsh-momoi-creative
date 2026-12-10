@@ -1,0 +1,6 @@
+# dsh-momoi-creative — cordis 补丁
+# 由 profile 的 dsh.profile.bundles 引入；注册一个 skill provider（rank 300），
+# 把包内 assets/momoi-creative 的技能目录接进 ctx.skills。
+- insert:
+    - id: momoi-creative
+      name: dsh-momoi-creative
