@@ -6,7 +6,7 @@
 
 ### The screenwriter Momoi, at your side for every writing session on DSH.
 
-![version](https://img.shields.io/badge/version-1.0.0-blue) [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE) ![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.1%20%3C0.3.0-orange) ![Node](https://img.shields.io/badge/Node-%3E%3D20-informational)
+![version](https://img.shields.io/badge/version-1.0.1-blue) [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE) ![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.1%20%3C0.3.0-orange) ![Node](https://img.shields.io/badge/Node-%3E%3D20-informational)
 
 ![Momoi Creative](./coverimage/cover.png)
 
@@ -21,18 +21,18 @@ This plugin adds a "Momoi Creative" mode to *Deepseek Harness(DSH)*: the agent c
 Requires DSH `>=0.2.2-rc.1 <0.3.0`. DSH checks this range at install time and every time a profile starts, and refuses outright when it does not match. To install on such a version anyway, allow it explicitly for this one package:
 
 ```sh
-dsh plugin --profile <profile> allow-version dsh-momoi-creative@1.0.0 --dsh-version <current DSH version> --accept-risk
+dsh plugin --profile <profile> allow-version dsh-momoi-creative@1.0.1 --dsh-version <current DSH version> --accept-risk
 ```
 
 ### Option 1: install the tgz package (no network needed)
 
-Download the `dsh-momoi-creative-1.0.0.tgz` shared with the repository. The tgz bundles every required source file: it can live anywhere and can be deleted after installing:
+Download the `dsh-momoi-creative-1.0.1.tgz` shared with the repository. The tgz bundles every required source file: it can live anywhere and can be deleted after installing:
 
 ```sh
 dsh plugin --profile <profile> add file:<absolute path to the tgz>
 ```
 
-- After `file:` write the absolute path with forward slashes, e.g. `file:C:/Users/you/Downloads/dsh-momoi-creative-1.0.0.tgz`.
+- After `file:` write the absolute path with forward slashes, e.g. `file:C:/Users/you/Downloads/dsh-momoi-creative-1.0.1.tgz`.
 - Relative paths resolve against the directory the command runs from and are easy to get wrong — avoid them; quote the whole path if it contains spaces.
 - The version-range check still applies; use the allow command above if needed.
 

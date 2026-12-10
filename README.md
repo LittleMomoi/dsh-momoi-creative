@@ -6,7 +6,7 @@
 
 ### 让编剧小桃，陪伴老师在DSH上的每一次创作。
 
-![version](https://img.shields.io/badge/version-1.0.0-blue) [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE) ![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.1%20%3C0.3.0-orange) ![Node](https://img.shields.io/badge/Node-%3E%3D20-informational)
+![version](https://img.shields.io/badge/version-1.0.1-blue) [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE) ![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.1%20%3C0.3.0-orange) ![Node](https://img.shields.io/badge/Node-%3E%3D20-informational)
 
 ![小桃创作](./coverimage/cover.png)
 
@@ -21,18 +21,18 @@
 要求 DSH `>=0.2.2-rc.1 <0.3.0`。DSH 在安装时和每次启动 profile 时都会核对这个范围，不满足就直接拒绝。确实要装的话，对这一个版本单独放行：
 
 ```sh
-dsh plugin --profile <profile> allow-version dsh-momoi-creative@1.0.0 --dsh-version <当前 DSH 版本> --accept-risk
+dsh plugin --profile <profile> allow-version dsh-momoi-creative@1.0.1 --dsh-version <当前 DSH 版本> --accept-risk
 ```
 
 ### 方式一：安装 tgz 包（无需网络）
 
-单独下载仓库分享的 `dsh-momoi-creative-1.0.0.tgz`。tgz 自包含所有必需源码，文件放哪里都行，装完可删：
+单独下载仓库分享的 `dsh-momoi-creative-1.0.1.tgz`。tgz 自包含所有必需源码，文件放哪里都行，装完可删：
 
 ```sh
 dsh plugin --profile <profile> add file:<tgz 文件的绝对路径>
 ```
 
-- `file:` 后面写 tgz 的绝对路径，用正斜杠，例如 `file:C:/Users/you/Downloads/dsh-momoi-creative-1.0.0.tgz`。
+- `file:` 后面写 tgz 的绝对路径，用正斜杠，例如 `file:C:/Users/you/Downloads/dsh-momoi-creative-1.0.1.tgz`。
 - 相对路径按执行命令时所在的目录解析，容易装错，不建议；路径含空格时整体加引号。
 - 版本范围校验照常执行，不满足就用上方的放行命令。
 

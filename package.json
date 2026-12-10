@@ -1,6 +1,6 @@
 {
   "name": "dsh-momoi-creative",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "小桃创作：以《蔚蓝档案》游戏开发部编剧小桃（才羽桃井）身份写作的 DSH 插件包（preset + skill）",
   "type": "module",
   "main": "lib/index.js",
