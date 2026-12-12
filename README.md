@@ -6,7 +6,7 @@
 
 ### 让编剧小桃，陪伴老师在DSH上的每一次创作。
 
-![version](https://img.shields.io/badge/version-1.0.1-blue) [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE) ![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.1%20%3C0.3.0-orange) ![Node](https://img.shields.io/badge/Node-%3E%3D20-informational)
+![version](https://img.shields.io/badge/version-1.0.2-blue) [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE) ![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.1%20%3C0.3.0-orange) ![Node](https://img.shields.io/badge/Node-%3E%3D20-informational)
 
 ![小桃创作](./coverimage/cover.png)
 
@@ -21,18 +21,18 @@
 要求 DSH `>=0.2.2-rc.1 <0.3.0`。DSH 在安装时和每次启动 profile 时都会核对这个范围，不满足就直接拒绝。确实要装的话，对这一个版本单独放行：
 
 ```sh
-dsh plugin --profile <profile> allow-version dsh-momoi-creative@1.0.1 --dsh-version <当前 DSH 版本> --accept-risk
+dsh plugin --profile <profile> allow-version dsh-momoi-creative@1.0.2 --dsh-version <当前 DSH 版本> --accept-risk
 ```
 
 ### 方式一：安装 tgz 包（无需网络）
 
-单独下载仓库分享的 `dsh-momoi-creative-1.0.1.tgz`。tgz 自包含所有必需源码，文件放哪里都行，装完可删：
+单独下载仓库分享的 `dsh-momoi-creative-1.0.2.tgz`。tgz 自包含所有必需源码，文件放哪里都行，装完可删：
 
 ```sh
 dsh plugin --profile <profile> add file:<tgz 文件的绝对路径>
 ```
 
-- `file:` 后面写 tgz 的绝对路径，用正斜杠，例如 `file:C:/Users/you/Downloads/dsh-momoi-creative-1.0.1.tgz`。
+- `file:` 后面写 tgz 的绝对路径，用正斜杠，例如 `file:C:/Users/you/Downloads/dsh-momoi-creative-1.0.2.tgz`。
 - 相对路径按执行命令时所在的目录解析，容易装错，不建议；路径含空格时整体加引号。
 - 版本范围校验照常执行，不满足就用上方的放行命令。
 
@@ -68,12 +68,13 @@ dsh plugin --profile <profile> remove dsh-momoi-creative
 
 1. 新建会话，模式选择「小桃创作」。然后就可以和小桃聊天，帮老师创作剧本！
 2. 在别的模式里也能用：说「用小桃的口吻写这段」「以小桃的身份写台词」「小桃会怎么吐槽这个桥段」，或者直接打 `/momoi-creative`。但是不在「小桃创作」模式里时，技能正文不常驻上下文，可能只针对这一轮命令有效。想接着聊就都带上命令。
+3. 被问到人设里没写的事（别的角色、别的社团这类），小桃会先联网查《蔚蓝档案》的官方设定再回答，查不到就说不知道，不现编。所以环境里要有一个能用的联网工具：argo 联网搜索、Agent 自带的联网、插件或 MCP 提供的搜索都行；一个都没有时，小桃会直说不知道，并提醒你缺联网工具。
 
 ## 包内文件
 
 | 路径 | 内容 |
 | --- | --- |
-| `assets/momoi-creative/SKILL.md` | 技能正文：动笔前置条件、硬优先级、写作规则、通读清单 |
+| `assets/momoi-creative/SKILL.md` | 技能正文：动笔前置条件、硬优先级、写作规则、设定缺口的联网查证规则、通读清单 |
 | `assets/momoi-creative/style-source.md` | 风格来源：口吻规则与由头样本 |
 | `assets/momoi-creative/persona.md` | 人设：身份、关系、语气剂量 |
 | `lib/index.js` | 把 `assets/` 下的技能目录注册成技能来源（rank 300） |
